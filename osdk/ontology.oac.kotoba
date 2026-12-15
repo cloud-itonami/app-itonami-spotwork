@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-spotwork
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.spotworkgovernedmatching.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-spotwork")
+  (:iri-base "https://itonami.cloud/ns/spotwork-governed-matching#")
+
+  (class :spotwork-governed-matching/ShiftOffering
+    (:extends [:kotoba/Resource])
+    (:implements [:spotwork-governed-matching/DomainGovernedArtifact])
+    (:primary-key :spotwork-governed-matching/entityId)
+    (:required [:spotwork-governed-matching/entityId :spotwork-governed-matching/title :spotwork-governed-matching/jurisdictionCode :spotwork-governed-matching/startTimestamp :spotwork-governed-matching/endTimestamp :spotwork-governed-matching/hourlyRateYen :spotwork-governed-matching/contentFingerprint])
+    (:invariant "A ShiftOffering must carry a contentFingerprint before any ComplianceVerdict can be applied.")
+    (:meaning "governed artifact"))
+
+  (class :spotwork-governed-matching/WorkerCohort
+    (:extends [:kotoba/Resource])
+    (:implements [:spotwork-governed-matching/DomainGovernedArtifact])
+    (:primary-key :spotwork-governed-matching/entityId)
+    (:required [:spotwork-governed-matching/entityId :spotwork-governed-matching/cohortRank :spotwork-governed-matching/eligibilityScore :spotwork-governed-matching/isEligible :spotwork-governed-matching/lastEvaluatedTimestamp])
+    (:invariant "WorkerCohort entries linked to a single ShiftOffering must have unique, non-overlapping cohortRank values.")
+    (:meaning "ranking constraint"))
+
+  (class :spotwork-governed-matching/ComplianceVerdict
+    (:extends [:kotoba/Resource])
+    (:implements [:spotwork-governed-matching/DomainGovernedArtifact])
+    (:primary-key :spotwork-governed-matching/entityId)
+    (:required [:spotwork-governed-matching/entityId :spotwork-governed-matching/verdictCode :spotwork-governed-matching/regulationArticle :spotwork-governed-matching/isBlocking :spotwork-governed-matching/evaluatedTimestamp])
+    (:invariant "If any linked ComplianceVerdict has isBlocking=true, no ProposalRecord may be issued for that ShiftOffering.")
+    (:meaning "governance gate"))
+
+  (class :spotwork-governed-matching/ProposalRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:spotwork-governed-matching/DomainGovernedArtifact])
+    (:primary-key :spotwork-governed-matching/entityId)
+    (:required [:spotwork-governed-matching/entityId :spotwork-governed-matching/proposalStatus :spotwork-governed-matching/deterministicHash :spotwork-governed-matching/issuedTimestamp :spotwork-governed-matching/isValidated])
+    (:invariant "A ShiftOffering's contentFingerprint must remain stable unless shift parameters (title, times, rate, jurisdiction) change.")
+    (:meaning "re-review detection"))
+
+  (class :spotwork-governed-matching/RegulationArticle
+    (:extends [:kotoba/Resource])
+    (:implements [:spotwork-governed-matching/DomainGovernedArtifact])
+    (:primary-key :spotwork-governed-matching/entityId)
+    (:required [:spotwork-governed-matching/entityId :spotwork-governed-matching/articleCode :spotwork-governed-matching/jurisdictionCode :spotwork-governed-matching/numericThreshold :spotwork-governed-matching/isActive])
+    (:invariant "A ProposalRecord's deterministicHash must be reproducible from the same ShiftOffering and WorkerCohort inputs.")
+    (:meaning "reproducibility guarantee"))
+
+  (class :spotwork-governed-matching/TimeWindow
+    (:extends [:kotoba/Resource])
+    (:implements [:spotwork-governed-matching/DomainGovernedArtifact])
+    (:primary-key :spotwork-governed-matching/entityId)
+    (:required [:spotwork-governed-matching/entityId :spotwork-governed-matching/windowStart :spotwork-governed-matching/windowEnd :spotwork-governed-matching/durationMinutes :spotwork-governed-matching/isOvernight])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A wall-clock time window used for shift boundary calculations without timezone handling."))
+
+  (relation :spotwork-governed-matching/shiftOfferingHasCohort
+    (:from :spotwork-governed-matching/ShiftOffering)
+    (:to :spotwork-governed-matching/WorkerCohort)
+    (:foreign-key :spotwork-governed-matching/entityId))
+
+  (relation :spotwork-governed-matching/shiftOfferingHasVerdict
+    (:from :spotwork-governed-matching/ShiftOffering)
+    (:to :spotwork-governed-matching/ComplianceVerdict)
+    (:foreign-key :spotwork-governed-matching/entityId))
+
+  (relation :spotwork-governed-matching/complianceVerdictReferencesArticle
+    (:from :spotwork-governed-matching/ComplianceVerdict)
+    (:to :spotwork-governed-matching/RegulationArticle)
+    (:foreign-key :spotwork-governed-matching/entityId))
+
+  (relation :spotwork-governed-matching/shiftOfferingYieldsProposal
+    (:from :spotwork-governed-matching/ShiftOffering)
+    (:to :spotwork-governed-matching/ProposalRecord)
+    (:foreign-key :spotwork-governed-matching/entityId))
+
+  (relation :spotwork-governed-matching/shiftOfferingHasTimeWindow
+    (:from :spotwork-governed-matching/ShiftOffering)
+    (:to :spotwork-governed-matching/TimeWindow)
+    (:foreign-key :spotwork-governed-matching/entityId))
+
+  (action :spotwork-governed-matching/issue-governed-proposal
+    (:target :spotwork-governed-matching/ProposalRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Generate a deterministic proposal record for a shift offering after governor verdict is pass."))
+
+  (action :spotwork-governed-matching/evaluate-cohort-eligibility
+    (:target :spotwork-governed-matching/WorkerCohort)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run deterministic scoring on a worker cohort against a shift offering."))
+
+  (action :spotwork-governed-matching/apply-compliance-verdict
+    (:target :spotwork-governed-matching/ComplianceVerdict)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Apply a governor verdict (pass/hold/block) to a shift offering based on regulation articles."))
+
+  (action :spotwork-governed-matching/compute-content-fingerprint
+    (:target :spotwork-governed-matching/ShiftOffering)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Compute or refresh the content fingerprint for re-review necessity detection."))
+
+  (action :spotwork-governed-matching/validate-proposal-record
+    (:target :spotwork-governed-matching/ProposalRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Structurally validate a proposal record row and return result without throwing."))
+
+)

@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-spotwork-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiSpotwork",
+  "ontologySha256": "fd74d175d9ffa2ad42e8ded05631d4d413c2d86c8ad07450d2376a634787e5e3",
+  "ontologyMetadataSha256": "7d2f8d7a1f4ed73f6d584b220a749122f6c4a73c8782167c6c18eddcc6441206",
+  "sdkTreeSha256": "83f40fbe1e9abf2c686588495dfa3560a8ad6ba8296113544af33b39d643225c",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "8a8f8f507c942cc913987b377da3052d4d323b7787a063b44cbc11741b4db1df"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "2b0a9905c3e5ac8b87f5b60778007a91f5fab4346ea56bdd57bfdde0cdcfd471"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "753451b5c518f2802f3bef838b517f3439076c54bf6f2e14b70e5bc0a5ccc8b9"
+    },
+    {
+      "path": "sdk/ontology/actions/applyComplianceVerdict.ts",
+      "sha256": "e50d929c640044bcd42779788061342375c2aafe873939c36f5d7389406d3a23"
+    },
+    {
+      "path": "sdk/ontology/actions/computeContentFingerprint.ts",
+      "sha256": "dfc8fee2b0662c80736f41021a51fbde0891af59600308d02300aa278f0902cc"
+    },
+    {
+      "path": "sdk/ontology/actions/evaluateCohortEligibility.ts",
+      "sha256": "9429c2e0498f2db0fb0fdff89a2164342367bb020b3568edca256f175e776685"
+    },
+    {
+      "path": "sdk/ontology/actions/issueGovernedProposal.ts",
+      "sha256": "cd3105057b90d076d317731115e8422240ee5a6551774932a393e02a94c57a11"
+    },
+    {
+      "path": "sdk/ontology/actions/validateProposalRecord.ts",
+      "sha256": "dbc7f4e39c026154bdfdcf5d6ce16bd7fd569cef171a5cd4b8689871f367093a"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "a4bbfb85ed78e0ee8f7b611d023600fb74d2b5711e89101a0bb8d50858d23b42"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "4fd226858f433836512157f3b8053859b1e531aca27bcc39d403e26639248b8d"
+    },
+    {
+      "path": "sdk/ontology/objects/ComplianceVerdict.ts",
+      "sha256": "242758d923dd95e0e9d39e436fb184ca62cae5d690b9162c4b5706d3d940cd87"
+    },
+    {
+      "path": "sdk/ontology/objects/ProposalRecord.ts",
+      "sha256": "9ec7d71b2fced5f4744fb7d066e1d69d238a566a76ced03afbde00b454caa0b9"
+    },
+    {
+      "path": "sdk/ontology/objects/RegulationArticle.ts",
+      "sha256": "5f3c32756ed404fa0c73cbf77003f4c18742a309c3058efbf2aadb450c61b877"
+    },
+    {
+      "path": "sdk/ontology/objects/ShiftOffering.ts",
+      "sha256": "b5747acc5b5926f34e17d6a15798c72f01685be37c5feb2a4279a9ff042d00ec"
+    },
+    {
+      "path": "sdk/ontology/objects/TimeWindow.ts",
+      "sha256": "e28c902daaed496957a3642714f15133b14dc2ed2225ca494045d5ab91db9af5"
+    },
+    {
+      "path": "sdk/ontology/objects/WorkerCohort.ts",
+      "sha256": "ee58a242afec1b5922ada475a86e4596fc832469ba54af041859a4e8a779971a"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
