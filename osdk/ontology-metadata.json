@@ -2,8 +2,8 @@
   "actionTypes": {
     "apply-compliance-verdict": {
       "apiName": "apply-compliance-verdict",
-      "description": "Apply a governor verdict (pass/hold/block) to a shift offering based on regulation articles.",
-      "displayName": "コンプライアンス判定適用",
+      "description": "Applies a pass, hold, or block verdict to a worker cohort based on regulation article evaluation.",
+      "displayName": "Apply Compliance Verdict",
       "operations": [
         {
           "objectTypeApiName": "ComplianceVerdict",
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -36,15 +45,6 @@
           "description": "",
           "displayName": "EntityId",
           "required": true,
-          "typeClasses": []
-        },
-        "evaluatedTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "EvaluatedTimestamp",
-          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -109,22 +109,49 @@
             }
           }
         },
-        "isBlocking": {
+        "isEgressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsBlocking",
+          "displayName": "IsEgressPermitted",
           "required": true,
           "typeClasses": []
         },
-        "regulationArticle": {
+        "issuedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "IssuedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RegulationArticle",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "reasonCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReasonCode",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -160,8 +187,8 @@
     },
     "compute-content-fingerprint": {
       "apiName": "compute-content-fingerprint",
-      "description": "Compute or refresh the content fingerprint for re-review necessity detection.",
-      "displayName": "内容指紋算出",
+      "description": "Generates a SHA-256 fingerprint of the shift offering content for change detection and audit.",
+      "displayName": "Compute Content Fingerprint",
       "operations": [
         {
           "objectTypeApiName": "ShiftOffering",
@@ -169,12 +196,12 @@
         }
       ],
       "parameters": {
-        "contentFingerprint": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ContentFingerprint",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -194,15 +221,6 @@
           "description": "",
           "displayName": "EgressPermitted",
           "required": true,
-          "typeClasses": []
-        },
-        "endTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "EndTimestamp",
-          "required": false,
           "typeClasses": []
         },
         "entityId": {
@@ -276,31 +294,49 @@
             }
           }
         },
-        "hourlyRateYen": {
+        "isActive": {
           "dataType": {
-            "type": "integer"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "HourlyRateYen",
+          "displayName": "IsActive",
           "required": false,
           "typeClasses": []
         },
-        "jurisdictionCode": {
+        "location": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "JurisdictionCode",
+          "displayName": "Location",
           "required": true,
           "typeClasses": []
         },
-        "startTimestamp": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "postedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "StartTimestamp",
-          "required": true,
+          "displayName": "PostedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "title": {
@@ -329,6 +365,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "wageRate": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "WageRate",
+          "required": true,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.compute-content-fingerprint",
@@ -336,8 +381,8 @@
     },
     "evaluate-cohort-eligibility": {
       "apiName": "evaluate-cohort-eligibility",
-      "description": "Run deterministic scoring on a worker cohort against a shift offering.",
-      "displayName": "コホート適格性評価",
+      "description": "Recomputes the deterministic match score and eligibility flag for a worker cohort against a shift offering.",
+      "displayName": "Evaluate Cohort Eligibility",
       "operations": [
         {
           "objectTypeApiName": "WorkerCohort",
@@ -345,6 +390,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "cohortRank": {
           "dataType": {
             "type": "integer"
@@ -369,15 +423,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "eligibilityScore": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "EligibilityScore",
           "required": true,
           "typeClasses": []
         },
@@ -461,12 +506,39 @@
           "required": true,
           "typeClasses": []
         },
-        "lastEvaluatedTimestamp": {
+        "lastEvaluatedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastEvaluatedTimestamp",
+          "displayName": "LastEvaluatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "matchScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "MatchScore",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -494,8 +566,8 @@
     },
     "issue-governed-proposal": {
       "apiName": "issue-governed-proposal",
-      "description": "Generate a deterministic proposal record for a shift offering after governor verdict is pass.",
-      "displayName": "提案発行",
+      "description": "Creates a new proposal record binding a shift offering to a ranked worker cohort, gated by a compliance verdict.",
+      "displayName": "Issue Governed Proposal",
       "operations": [
         {
           "objectTypeApiName": "ProposalRecord",
@@ -503,6 +575,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -512,12 +593,12 @@
           "required": true,
           "typeClasses": []
         },
-        "deterministicHash": {
+        "domainRef": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DeterministicHash",
+          "displayName": "DomainRef",
           "required": true,
           "typeClasses": []
         },
@@ -601,30 +682,39 @@
             }
           }
         },
-        "isValidated": {
+        "isFinalized": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsValidated",
-          "required": false,
-          "typeClasses": []
-        },
-        "issuedTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "IssuedTimestamp",
+          "displayName": "IsFinalized",
           "required": true,
           "typeClasses": []
         },
-        "proposalStatus": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProposalStatus",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "statusLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StatusLabel",
           "required": true,
           "typeClasses": []
         },
@@ -652,8 +742,8 @@
     },
     "validate-proposal-record": {
       "apiName": "validate-proposal-record",
-      "description": "Structurally validate a proposal record row and return result without throwing.",
-      "displayName": "提案台帳検証",
+      "description": "Runs validation checks on an existing proposal record and computes the validation digest.",
+      "displayName": "Validate Proposal Record",
       "operations": [
         {
           "objectTypeApiName": "ProposalRecord",
@@ -661,6 +751,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -670,12 +769,12 @@
           "required": true,
           "typeClasses": []
         },
-        "deterministicHash": {
+        "domainRef": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DeterministicHash",
+          "displayName": "DomainRef",
           "required": true,
           "typeClasses": []
         },
@@ -759,30 +858,39 @@
             }
           }
         },
-        "isValidated": {
+        "isFinalized": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsValidated",
-          "required": false,
-          "typeClasses": []
-        },
-        "issuedTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "IssuedTimestamp",
+          "displayName": "IsFinalized",
           "required": true,
           "typeClasses": []
         },
-        "proposalStatus": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProposalStatus",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "statusLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StatusLabel",
           "required": true,
           "typeClasses": []
         },
@@ -811,117 +919,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-spotwork under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ComplianceVerdict": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -930,20 +1030,29 @@
       },
       "linkTypes": [
         {
-          "apiName": "shiftOffering",
+          "apiName": "workerCohort",
           "cardinality": "ONE",
-          "displayName": "shiftOffering",
+          "displayName": "workerCohort",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ShiftOffering.shift-offering-has-verdict.ComplianceVerdict",
-          "objectTypeApiName": "ShiftOffering",
+          "linkTypeRid": "ri.WorkerCohort.cohort-evaluated-by-verdict.ComplianceVerdict",
+          "objectTypeApiName": "WorkerCohort",
           "status": "ACTIVE"
         },
         {
-          "apiName": "referencedArticles",
+          "apiName": "regulationArticles",
           "cardinality": "MANY",
-          "displayName": "referencedArticles",
-          "linkTypeRid": "ri.ComplianceVerdict.compliance-verdict-references-article.RegulationArticle",
+          "displayName": "regulationArticles",
+          "linkTypeRid": "ri.ComplianceVerdict.verdict-references-article.RegulationArticle",
           "objectTypeApiName": "RegulationArticle",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "proposalRecord",
+          "cardinality": "ONE",
+          "displayName": "proposalRecord",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ProposalRecord.proposal-bound-to-verdict.ComplianceVerdict",
+          "objectTypeApiName": "ProposalRecord",
           "status": "ACTIVE"
         }
       ],
@@ -951,8 +1060,8 @@
         "aliases": [],
         "apiName": "ComplianceVerdict",
         "datasources": [],
-        "description": "Governor verdict on a shift offering against labor law, employment security law, and personal data protection.",
-        "displayName": "コンプライアンス判定",
+        "description": "An independent governor verdict of pass, hold, or block for a matching proposal.",
+        "displayName": "Compliance Verdict",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -961,6 +1070,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ComplianceVerdict.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -997,18 +1118,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "evaluatedTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "EvaluatedTimestamp",
-            "rid": "ri.ComplianceVerdict.evaluatedTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1033,24 +1142,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isBlocking": {
+          "isEgressPermitted": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsBlocking",
-            "rid": "ri.ComplianceVerdict.isBlocking",
+            "displayName": "IsEgressPermitted",
+            "rid": "ri.ComplianceVerdict.isEgressPermitted",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "regulationArticle": {
+          "issuedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "IssuedAt",
+            "rid": "ri.ComplianceVerdict.issuedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RegulationArticle",
-            "rid": "ri.ComplianceVerdict.regulationArticle",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ComplianceVerdict.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reasonCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReasonCode",
+            "rid": "ri.ComplianceVerdict.reasonCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ComplianceVerdict.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1103,7 +1248,7 @@
     "ProposalRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1112,12 +1257,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "shiftOffering",
-          "cardinality": "ONE",
-          "displayName": "shiftOffering",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ShiftOffering.shift-offering-yields-proposal.ProposalRecord",
-          "objectTypeApiName": "ShiftOffering",
+          "apiName": "complianceVerdicts",
+          "cardinality": "MANY",
+          "displayName": "complianceVerdicts",
+          "linkTypeRid": "ri.ProposalRecord.proposal-bound-to-verdict.ComplianceVerdict",
+          "objectTypeApiName": "ComplianceVerdict",
           "status": "ACTIVE"
         }
       ],
@@ -1125,8 +1269,8 @@
         "aliases": [],
         "apiName": "ProposalRecord",
         "datasources": [],
-        "description": "A single ledger row representing a governed proposal for a shift-to-cohort match.",
-        "displayName": "提案台帳行",
+        "description": "A single governed proposal row in the ledger, binding a shift to a cohort with a verdict.",
+        "displayName": "Proposal Record",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1135,6 +1279,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ProposalRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1147,12 +1303,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "deterministicHash": {
+          "domainRef": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DeterministicHash",
-            "rid": "ri.ProposalRecord.deterministicHash",
+            "displayName": "DomainRef",
+            "rid": "ri.ProposalRecord.domainRef",
             "status": {
               "type": "active"
             },
@@ -1207,36 +1363,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isValidated": {
+          "isFinalized": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsValidated",
-            "rid": "ri.ProposalRecord.isValidated",
+            "displayName": "IsFinalized",
+            "rid": "ri.ProposalRecord.isFinalized",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "issuedTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "IssuedTimestamp",
-            "rid": "ri.ProposalRecord.issuedTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "proposalStatus": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProposalStatus",
-            "rid": "ri.ProposalRecord.proposalStatus",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ProposalRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ProposalRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "statusLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StatusLabel",
+            "rid": "ri.ProposalRecord.statusLabel",
             "status": {
               "type": "active"
             },
@@ -1277,7 +1445,7 @@
     "RegulationArticle": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1286,11 +1454,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "verdict",
+          "apiName": "complianceVerdict",
           "cardinality": "ONE",
-          "displayName": "verdict",
+          "displayName": "complianceVerdict",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ComplianceVerdict.compliance-verdict-references-article.RegulationArticle",
+          "linkTypeRid": "ri.ComplianceVerdict.verdict-references-article.RegulationArticle",
           "objectTypeApiName": "ComplianceVerdict",
           "status": "ACTIVE"
         }
@@ -1299,8 +1467,8 @@
         "aliases": [],
         "apiName": "RegulationArticle",
         "datasources": [],
-        "description": "A single legal article entry from the jurisdiction-specific regulation catalog.",
-        "displayName": "条文カタログ条目",
+        "description": "A catalogue entry from labour law, employment security law, or data protection law.",
+        "displayName": "Regulation Article",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1315,6 +1483,18 @@
             },
             "displayName": "ArticleCode",
             "rid": "ri.RegulationArticle.articleCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RegulationArticle.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1393,24 +1573,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "jurisdictionCode": {
+          "jurisdiction": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "JurisdictionCode",
-            "rid": "ri.RegulationArticle.jurisdictionCode",
+            "displayName": "Jurisdiction",
+            "rid": "ri.RegulationArticle.jurisdiction",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "numericThreshold": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RegulationArticle.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RegulationArticle.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "thresholdValue": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "NumericThreshold",
-            "rid": "ri.RegulationArticle.numericThreshold",
+            "displayName": "ThresholdValue",
+            "rid": "ri.RegulationArticle.thresholdValue",
             "status": {
               "type": "active"
             },
@@ -1451,7 +1655,7 @@
     "ShiftOffering": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1460,35 +1664,37 @@
       },
       "linkTypes": [
         {
-          "apiName": "cohortMembers",
+          "apiName": "timeWindows",
           "cardinality": "MANY",
-          "displayName": "cohortMembers",
-          "linkTypeRid": "ri.ShiftOffering.shift-offering-has-cohort.WorkerCohort",
+          "displayName": "timeWindows",
+          "linkTypeRid": "ri.ShiftOffering.shift-has-time-window.TimeWindow",
+          "objectTypeApiName": "TimeWindow",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "matchedCohorts",
+          "cardinality": "MANY",
+          "displayName": "matchedCohorts",
+          "linkTypeRid": "ri.ShiftOffering.shift-matched-to-cohort.WorkerCohort",
           "objectTypeApiName": "WorkerCohort",
           "status": "ACTIVE"
         },
         {
-          "apiName": "verdicts",
-          "cardinality": "MANY",
-          "displayName": "verdicts",
-          "linkTypeRid": "ri.ShiftOffering.shift-offering-has-verdict.ComplianceVerdict",
-          "objectTypeApiName": "ComplianceVerdict",
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.spotwork-governed-matching-to-repository-anchor.ShiftOffering",
+          "objectTypeApiName": "gov.RepositoryAnchor",
           "status": "ACTIVE"
         },
         {
-          "apiName": "proposals",
-          "cardinality": "MANY",
-          "displayName": "proposals",
-          "linkTypeRid": "ri.ShiftOffering.shift-offering-yields-proposal.ProposalRecord",
-          "objectTypeApiName": "ProposalRecord",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "timeWindows",
-          "cardinality": "MANY",
-          "displayName": "timeWindows",
-          "linkTypeRid": "ri.ShiftOffering.shift-offering-has-time-window.TimeWindow",
-          "objectTypeApiName": "TimeWindow",
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.spotwork-governed-matching-to-canonical-parent.ShiftOffering",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1496,8 +1702,8 @@
         "aliases": [],
         "apiName": "ShiftOffering",
         "datasources": [],
-        "description": "A single-shift gig posting that is the subject of matching and governance.",
-        "displayName": "単発シフト求人",
+        "description": "A single gig shift posting that workers can apply to.",
+        "displayName": "Shift Offering",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1506,12 +1712,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "contentFingerprint": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ContentFingerprint",
-            "rid": "ri.ShiftOffering.contentFingerprint",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ShiftOffering.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1536,18 +1742,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.ShiftOffering.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "endTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "EndTimestamp",
-            "rid": "ri.ShiftOffering.endTimestamp",
             "status": {
               "type": "active"
             },
@@ -1590,36 +1784,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hourlyRateYen": {
+          "isActive": {
             "dataType": {
-              "type": "integer"
+              "type": "boolean"
             },
-            "displayName": "HourlyRateYen",
-            "rid": "ri.ShiftOffering.hourlyRateYen",
+            "displayName": "IsActive",
+            "rid": "ri.ShiftOffering.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "jurisdictionCode": {
+          "location": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "JurisdictionCode",
-            "rid": "ri.ShiftOffering.jurisdictionCode",
+            "displayName": "Location",
+            "rid": "ri.ShiftOffering.location",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "startTimestamp": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ShiftOffering.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "postedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "StartTimestamp",
-            "rid": "ri.ShiftOffering.startTimestamp",
+            "displayName": "PostedAt",
+            "rid": "ri.ShiftOffering.postedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ShiftOffering.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1661,6 +1879,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "wageRate": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "WageRate",
+            "rid": "ri.ShiftOffering.wageRate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.ShiftOffering",
@@ -1672,7 +1902,7 @@
     "TimeWindow": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1685,7 +1915,7 @@
           "cardinality": "ONE",
           "displayName": "shiftOffering",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ShiftOffering.shift-offering-has-time-window.TimeWindow",
+          "linkTypeRid": "ri.ShiftOffering.shift-has-time-window.TimeWindow",
           "objectTypeApiName": "ShiftOffering",
           "status": "ACTIVE"
         }
@@ -1694,8 +1924,8 @@
         "aliases": [],
         "apiName": "TimeWindow",
         "datasources": [],
-        "description": "A wall-clock time window used for shift boundary calculations without timezone handling.",
-        "displayName": "時刻窓",
+        "description": "A wall-clock time window associated with a shift offering.",
+        "displayName": "Time Window",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1704,6 +1934,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TimeWindow.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1716,12 +1958,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "durationMinutes": {
+          "durationHours": {
             "dataType": {
-              "type": "integer"
+              "type": "double"
             },
-            "displayName": "DurationMinutes",
-            "rid": "ri.TimeWindow.durationMinutes",
+            "displayName": "DurationHours",
+            "rid": "ri.TimeWindow.durationHours",
             "status": {
               "type": "active"
             },
@@ -1734,6 +1976,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.TimeWindow.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "endAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EndAt",
+            "rid": "ri.TimeWindow.endAt",
             "status": {
               "type": "active"
             },
@@ -1788,6 +2042,42 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TimeWindow.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TimeWindow.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "startAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "StartAt",
+            "rid": "ri.TimeWindow.startAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1811,30 +2101,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "windowEnd": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "WindowEnd",
-            "rid": "ri.TimeWindow.windowEnd",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "windowStart": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "WindowStart",
-            "rid": "ri.TimeWindow.windowStart",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.TimeWindow",
@@ -1846,7 +2112,7 @@
     "WorkerCohort": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1859,8 +2125,16 @@
           "cardinality": "ONE",
           "displayName": "shiftOffering",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ShiftOffering.shift-offering-has-cohort.WorkerCohort",
+          "linkTypeRid": "ri.ShiftOffering.shift-matched-to-cohort.WorkerCohort",
           "objectTypeApiName": "ShiftOffering",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "complianceVerdicts",
+          "cardinality": "MANY",
+          "displayName": "complianceVerdicts",
+          "linkTypeRid": "ri.WorkerCohort.cohort-evaluated-by-verdict.ComplianceVerdict",
+          "objectTypeApiName": "ComplianceVerdict",
           "status": "ACTIVE"
         }
       ],
@@ -1868,8 +2142,8 @@
         "aliases": [],
         "apiName": "WorkerCohort",
         "datasources": [],
-        "description": "A ranked cohort of workers eligible for a given shift offering.",
-        "displayName": "ワーカーコホート",
+        "description": "A ranked group of workers eligible for a shift, scored deterministically.",
+        "displayName": "Worker Cohort",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1878,6 +2152,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WorkerCohort.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "cohortRank": {
             "dataType": {
               "type": "integer"
@@ -1908,18 +2194,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.WorkerCohort.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "eligibilityScore": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "EligibilityScore",
-            "rid": "ri.WorkerCohort.eligibilityScore",
             "status": {
               "type": "active"
             },
@@ -1974,12 +2248,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastEvaluatedTimestamp": {
+          "lastEvaluatedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastEvaluatedTimestamp",
-            "rid": "ri.WorkerCohort.lastEvaluatedTimestamp",
+            "displayName": "LastEvaluatedAt",
+            "rid": "ri.WorkerCohort.lastEvaluatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "matchScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "MatchScore",
+            "rid": "ri.WorkerCohort.matchScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WorkerCohort.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WorkerCohort.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2016,54 +2326,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "spotworkGovernedMatchingGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "spotworkGovernedMatchingGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.spotwork-governed-matching-to-repository-anchor.ShiftOffering",
+          "objectTypeApiName": "ShiftOffering",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "spotworkGovernedMatchingDomainItems",
+          "cardinality": "MANY",
+          "displayName": "spotworkGovernedMatchingDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.spotwork-governed-matching-to-canonical-parent.ShiftOffering",
+          "objectTypeApiName": "ShiftOffering",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiSpotwork",
-    "description": "Governed ontology for single-shift gig matching with cohort-first ranking, labor-law compliance gating, and deterministic proposal generation.",
-    "displayName": "Spotwork Shift Matching Ontology",
+    "description": "Ontology for single-shift gig matching with cohort-first ranking, labour-law compliance verdicts, and governed proposal issuance.",
+    "displayName": "Spotwork Governed Matching",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-spotwork-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

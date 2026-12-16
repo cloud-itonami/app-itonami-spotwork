@@ -11,14 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace validateProposalRecord {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    deterministicHash: {
-      displayName: 'DeterministicHash';
+    domainRef: {
+      displayName: 'DomainRef';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -47,20 +53,26 @@ export namespace validateProposalRecord {
       nullable: false;
       type: 'string';
     };
-    issuedTimestamp: {
-      displayName: 'IssuedTimestamp';
+    isFinalized: {
+      displayName: 'IsFinalized';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
-    };
-    isValidated: {
-      displayName: 'IsValidated';
-      multiplicity: false;
-      nullable: true;
       type: 'boolean';
     };
-    proposalStatus: {
-      displayName: 'ProposalStatus';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    statusLabel: {
+      displayName: 'StatusLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -80,12 +92,14 @@ export namespace validateProposalRecord {
   };
 
   /**
-   * Structurally validate a proposal record row and return result without throwing.
+   * Runs validation checks on an existing proposal record and computes the validation digest.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly deterministicHash: ActionParam.PrimitiveType<'string'>;
+    readonly domainRef: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -95,11 +109,13 @@ export namespace validateProposalRecord {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly issuedTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly isFinalized: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly isValidated?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly proposalStatus: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly statusLabel: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +125,7 @@ export namespace validateProposalRecord {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Structurally validate a proposal record row and return result without throwing.
+     * Runs validation checks on an existing proposal record and computes the validation digest.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: validateProposalRecord.Params,
@@ -124,29 +140,31 @@ export namespace validateProposalRecord {
 }
 
 /**
- * Structurally validate a proposal record row and return result without throwing.
+ * Runs validation checks on an existing proposal record and computes the validation digest.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} deterministicHash
+ * @param {ActionParam.PrimitiveType<"string">} domainRef
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} issuedTimestamp
- * @param {ActionParam.PrimitiveType<"boolean">} [isValidated]
- * @param {ActionParam.PrimitiveType<"string">} proposalStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} isFinalized
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} statusLabel
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface validateProposalRecord extends ActionDefinition<validateProposalRecord.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'validateProposalRecord';
-    description: 'Structurally validate a proposal record row and return result without throwing.';
-    displayName: '提案台帳検証';
+    description: 'Runs validation checks on an existing proposal record and computes the validation digest.';
+    displayName: 'Validate Proposal Record';
     modifiedEntities: {
       ProposalRecord: {
         created: true;

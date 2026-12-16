@@ -1,8 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ShiftOffering } from './ShiftOffering.js';
+import type { WorkerCohort } from './WorkerCohort.js';
 import type { RegulationArticle } from './RegulationArticle.js';
+import type { ProposalRecord } from './ProposalRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,24 +19,34 @@ import type {
 
 export namespace ComplianceVerdict {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'evaluatedTimestamp'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isBlocking'
-    | 'regulationArticle'
+    | 'isEgressPermitted'
+    | 'issuedAt'
+    | 'ontologyVerificationState'
+    | 'reasonCode'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
     | 'verdictCode';
 
   export interface Links {
-    readonly referencedArticles: RegulationArticle.ObjectSet;
-    readonly shiftOffering: $SingleLinkAccessor<ShiftOffering>;
+    readonly proposalRecord: $SingleLinkAccessor<ProposalRecord>;
+    readonly regulationArticles: RegulationArticle.ObjectSet;
+    readonly workerCohort: $SingleLinkAccessor<WorkerCohort>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,12 +68,6 @@ export namespace ComplianceVerdict {
     /**
      *   property status: active
      *
-     *   display name: 'EvaluatedTimestamp'
-     */
-    readonly evaluatedTimestamp: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -75,15 +80,33 @@ export namespace ComplianceVerdict {
     /**
      *   property status: active
      *
-     *   display name: 'IsBlocking'
+     *   display name: 'IsEgressPermitted'
      */
-    readonly isBlocking: $PropType['boolean'] | undefined;
+    readonly isEgressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegulationArticle'
+     *   display name: 'IssuedAt'
      */
-    readonly regulationArticle: $PropType['string'] | undefined;
+    readonly issuedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReasonCode'
+     */
+    readonly reasonCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,8 +155,8 @@ export interface ComplianceVerdict extends $ObjectTypeDefinition {
     strictProps: ComplianceVerdict.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ComplianceVerdict';
-    description: 'Governor verdict on a shift offering against labor law, employment security law, and personal data protection.';
-    displayName: 'コンプライアンス判定';
+    description: 'An independent governor verdict of pass, hold, or block for a matching proposal.';
+    displayName: 'Compliance Verdict';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -141,19 +164,26 @@ export interface ComplianceVerdict extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      referencedArticles: $ObjectMetadata.Link<RegulationArticle, true>;
-      shiftOffering: $ObjectMetadata.Link<ShiftOffering, false>;
+      proposalRecord: $ObjectMetadata.Link<ProposalRecord, false>;
+      regulationArticles: $ObjectMetadata.Link<RegulationArticle, true>;
+      workerCohort: $ObjectMetadata.Link<WorkerCohort, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -175,12 +205,6 @@ export interface ComplianceVerdict extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EvaluatedTimestamp'
-       */
-      evaluatedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -193,15 +217,33 @@ export interface ComplianceVerdict extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsBlocking'
+       *   display name: 'IsEgressPermitted'
        */
-      isBlocking: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isEgressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegulationArticle'
+       *   display name: 'IssuedAt'
        */
-      regulationArticle: $PropertyDef<'string', 'nullable', 'single'>;
+      issuedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReasonCode'
+       */
+      reasonCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

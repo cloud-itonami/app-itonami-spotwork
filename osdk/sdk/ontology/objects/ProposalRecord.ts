@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ShiftOffering } from './ShiftOffering.js';
+import type { ComplianceVerdict } from './ComplianceVerdict.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +17,31 @@ import type {
 
 export namespace ProposalRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'deterministicHash'
+    | 'domainRef'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'issuedTimestamp'
-    | 'isValidated'
-    | 'proposalStatus'
+    | 'isFinalized'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'statusLabel'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly shiftOffering: $SingleLinkAccessor<ShiftOffering>;
+    readonly complianceVerdicts: ComplianceVerdict.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -43,9 +51,9 @@ export namespace ProposalRecord {
     /**
      *   property status: active
      *
-     *   display name: 'DeterministicHash'
+     *   display name: 'DomainRef'
      */
-    readonly deterministicHash: $PropType['string'] | undefined;
+    readonly domainRef: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,21 +81,27 @@ export namespace ProposalRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IssuedTimestamp'
+     *   display name: 'IsFinalized'
      */
-    readonly issuedTimestamp: $PropType['timestamp'] | undefined;
+    readonly isFinalized: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsValidated'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isValidated: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposalStatus'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly proposalStatus: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StatusLabel'
+     */
+    readonly statusLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,8 +144,8 @@ export interface ProposalRecord extends $ObjectTypeDefinition {
     strictProps: ProposalRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ProposalRecord';
-    description: 'A single ledger row representing a governed proposal for a shift-to-cohort match.';
-    displayName: '提案台帳行';
+    description: 'A single governed proposal row in the ledger, binding a shift to a cohort with a verdict.';
+    displayName: 'Proposal Record';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,18 +153,24 @@ export interface ProposalRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      shiftOffering: $ObjectMetadata.Link<ShiftOffering, false>;
+      complianceVerdicts: $ObjectMetadata.Link<ComplianceVerdict, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -160,9 +180,9 @@ export interface ProposalRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DeterministicHash'
+       *   display name: 'DomainRef'
        */
-      deterministicHash: $PropertyDef<'string', 'nullable', 'single'>;
+      domainRef: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +210,27 @@ export interface ProposalRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IssuedTimestamp'
+       *   display name: 'IsFinalized'
        */
-      issuedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isFinalized: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsValidated'
+       *   display name: 'OntologyVerificationState'
        */
-      isValidated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalStatus'
+       *   display name: 'RepositoryAnchorId'
        */
-      proposalStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StatusLabel'
+       */
+      statusLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

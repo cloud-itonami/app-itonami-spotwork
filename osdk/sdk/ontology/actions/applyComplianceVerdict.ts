@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace applyComplianceVerdict {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -29,12 +35,6 @@ export namespace applyComplianceVerdict {
       nullable: false;
       type: 'string';
     };
-    evaluatedTimestamp: {
-      displayName: 'EvaluatedTimestamp';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -47,16 +47,34 @@ export namespace applyComplianceVerdict {
       nullable: false;
       type: 'string';
     };
-    isBlocking: {
-      displayName: 'IsBlocking';
+    isEgressPermitted: {
+      displayName: 'IsEgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
-    regulationArticle: {
-      displayName: 'RegulationArticle';
+    issuedAt: {
+      displayName: 'IssuedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    reasonCode: {
+      displayName: 'ReasonCode';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,24 +98,30 @@ export namespace applyComplianceVerdict {
   };
 
   /**
-   * Apply a governor verdict (pass/hold/block) to a shift offering based on regulation articles.
+   * Applies a pass, hold, or block verdict to a worker cohort based on regulation article evaluation.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly evaluatedTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isBlocking: ActionParam.PrimitiveType<'boolean'>;
+    readonly isEgressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly regulationArticle: ActionParam.PrimitiveType<'string'>;
+    readonly issuedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly reasonCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace applyComplianceVerdict {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Apply a governor verdict (pass/hold/block) to a shift offering based on regulation articles.
+     * Applies a pass, hold, or block verdict to a worker cohort based on regulation article evaluation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: applyComplianceVerdict.Params,
@@ -124,20 +148,23 @@ export namespace applyComplianceVerdict {
 }
 
 /**
- * Apply a governor verdict (pass/hold/block) to a shift offering based on regulation articles.
+ * Applies a pass, hold, or block verdict to a worker cohort based on regulation article evaluation.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"timestamp">} [evaluatedTimestamp]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isBlocking
- * @param {ActionParam.PrimitiveType<"string">} regulationArticle
+ * @param {ActionParam.PrimitiveType<"boolean">} isEgressPermitted
+ * @param {ActionParam.PrimitiveType<"timestamp">} [issuedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} reasonCode
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  * @param {ActionParam.PrimitiveType<"string">} verdictCode
@@ -145,8 +172,8 @@ export namespace applyComplianceVerdict {
 export interface applyComplianceVerdict extends ActionDefinition<applyComplianceVerdict.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'applyComplianceVerdict';
-    description: 'Apply a governor verdict (pass/hold/block) to a shift offering based on regulation articles.';
-    displayName: 'コンプライアンス判定適用';
+    description: 'Applies a pass, hold, or block verdict to a worker cohort based on regulation article evaluation.';
+    displayName: 'Apply Compliance Verdict';
     modifiedEntities: {
       ComplianceVerdict: {
         created: true;

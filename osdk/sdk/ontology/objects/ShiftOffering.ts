@@ -1,10 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WorkerCohort } from './WorkerCohort.js';
-import type { ComplianceVerdict } from './ComplianceVerdict.js';
-import type { ProposalRecord } from './ProposalRecord.js';
 import type { TimeWindow } from './TimeWindow.js';
+import type { WorkerCohort } from './WorkerCohort.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,34 +20,36 @@ import type {
 
 export namespace ShiftOffering {
   export type PropertyKeys =
-    | 'contentFingerprint'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'endTimestamp'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hourlyRateYen'
-    | 'jurisdictionCode'
-    | 'startTimestamp'
+    | 'isActive'
+    | 'location'
+    | 'ontologyVerificationState'
+    | 'postedAt'
+    | 'repositoryAnchorId'
     | 'title'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'wageRate';
 
   export interface Links {
-    readonly cohortMembers: WorkerCohort.ObjectSet;
-    readonly proposals: ProposalRecord.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly matchedCohorts: WorkerCohort.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly timeWindows: TimeWindow.ObjectSet;
-    readonly verdicts: ComplianceVerdict.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ContentFingerprint'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly contentFingerprint: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -60,12 +62,6 @@ export namespace ShiftOffering {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EndTimestamp'
-     */
-    readonly endTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -87,21 +83,33 @@ export namespace ShiftOffering {
     /**
      *   property status: active
      *
-     *   display name: 'HourlyRateYen'
+     *   display name: 'IsActive'
      */
-    readonly hourlyRateYen: $PropType['integer'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JurisdictionCode'
+     *   display name: 'Location'
      */
-    readonly jurisdictionCode: $PropType['string'] | undefined;
+    readonly location: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly startTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PostedAt'
+     */
+    readonly postedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -120,6 +128,12 @@ export namespace ShiftOffering {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WageRate'
+     */
+    readonly wageRate: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -150,8 +164,8 @@ export interface ShiftOffering extends $ObjectTypeDefinition {
     strictProps: ShiftOffering.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ShiftOffering';
-    description: 'A single-shift gig posting that is the subject of matching and governance.';
-    displayName: '単発シフト求人';
+    description: 'A single gig shift posting that workers can apply to.';
+    displayName: 'Shift Offering';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -159,16 +173,16 @@ export interface ShiftOffering extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      cohortMembers: $ObjectMetadata.Link<WorkerCohort, true>;
-      proposals: $ObjectMetadata.Link<ProposalRecord, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      matchedCohorts: $ObjectMetadata.Link<WorkerCohort, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       timeWindows: $ObjectMetadata.Link<TimeWindow, true>;
-      verdicts: $ObjectMetadata.Link<ComplianceVerdict, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -177,9 +191,9 @@ export interface ShiftOffering extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ContentFingerprint'
+       *   display name: 'CanonicalTargetId'
        */
-      contentFingerprint: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,12 +206,6 @@ export interface ShiftOffering extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EndTimestamp'
-       */
-      endTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,21 +227,33 @@ export interface ShiftOffering extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HourlyRateYen'
+       *   display name: 'IsActive'
        */
-      hourlyRateYen: $PropertyDef<'integer', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JurisdictionCode'
+       *   display name: 'Location'
        */
-      jurisdictionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      location: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      startTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PostedAt'
+       */
+      postedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -252,6 +272,12 @@ export interface ShiftOffering extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WageRate'
+       */
+      wageRate: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.ShiftOffering';
     status: 'ACTIVE';

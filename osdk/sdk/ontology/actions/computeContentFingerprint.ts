@@ -11,8 +11,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace computeContentFingerprint {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    contentFingerprint: {
-      displayName: 'ContentFingerprint';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -28,12 +28,6 @@ export namespace computeContentFingerprint {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    endTimestamp: {
-      displayName: 'EndTimestamp';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
     };
     entityId: {
       displayName: 'EntityId';
@@ -53,23 +47,35 @@ export namespace computeContentFingerprint {
       nullable: false;
       type: 'string';
     };
-    hourlyRateYen: {
-      displayName: 'HourlyRateYen';
+    isActive: {
+      displayName: 'IsActive';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'boolean';
     };
-    jurisdictionCode: {
-      displayName: 'JurisdictionCode';
+    location: {
+      displayName: 'Location';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    startTimestamp: {
-      displayName: 'StartTimestamp';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    postedAt: {
+      displayName: 'PostedAt';
+      multiplicity: false;
+      nullable: true;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     title: {
       displayName: 'Title';
@@ -89,19 +95,23 @@ export namespace computeContentFingerprint {
       nullable: false;
       type: 'string';
     };
+    wageRate: {
+      displayName: 'WageRate';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
   };
 
   /**
-   * Compute or refresh the content fingerprint for re-review necessity detection.
+   * Generates a SHA-256 fingerprint of the shift offering content for change detection and audit.
    */
   export interface Params {
-    readonly contentFingerprint?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly endTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -109,23 +119,29 @@ export namespace computeContentFingerprint {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hourlyRateYen?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly jurisdictionCode: ActionParam.PrimitiveType<'string'>;
+    readonly location: ActionParam.PrimitiveType<'string'>;
 
-    readonly startTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly postedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly title: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly wageRate: ActionParam.PrimitiveType<'double'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Compute or refresh the content fingerprint for re-review necessity detection.
+     * Generates a SHA-256 fingerprint of the shift offering content for change detection and audit.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: computeContentFingerprint.Params,
@@ -140,31 +156,33 @@ export namespace computeContentFingerprint {
 }
 
 /**
- * Compute or refresh the content fingerprint for re-review necessity detection.
+ * Generates a SHA-256 fingerprint of the shift offering content for change detection and audit.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [contentFingerprint]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"timestamp">} [endTimestamp]
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} [hourlyRateYen]
- * @param {ActionParam.PrimitiveType<"string">} jurisdictionCode
- * @param {ActionParam.PrimitiveType<"timestamp">} startTimestamp
+ * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"string">} location
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [postedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} title
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"double">} wageRate
  */
 export interface computeContentFingerprint extends ActionDefinition<computeContentFingerprint.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'computeContentFingerprint';
-    description: 'Compute or refresh the content fingerprint for re-review necessity detection.';
-    displayName: '内容指紋算出';
+    description: 'Generates a SHA-256 fingerprint of the shift offering content for change detection and audit.';
+    displayName: 'Compute Content Fingerprint';
     modifiedEntities: {
       ShiftOffering: {
         created: true;

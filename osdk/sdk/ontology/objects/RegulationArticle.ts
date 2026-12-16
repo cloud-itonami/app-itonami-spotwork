@@ -18,19 +18,22 @@ import type {
 export namespace RegulationArticle {
   export type PropertyKeys =
     | 'articleCode'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'jurisdictionCode'
-    | 'numericThreshold'
+    | 'jurisdiction'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'thresholdValue'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly verdict: $SingleLinkAccessor<ComplianceVerdict>;
+    readonly complianceVerdict: $SingleLinkAccessor<ComplianceVerdict>;
   }
 
   export interface Props {
@@ -40,6 +43,12 @@ export namespace RegulationArticle {
      *   display name: 'ArticleCode'
      */
     readonly articleCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +88,27 @@ export namespace RegulationArticle {
     /**
      *   property status: active
      *
-     *   display name: 'JurisdictionCode'
+     *   display name: 'Jurisdiction'
      */
-    readonly jurisdictionCode: $PropType['string'] | undefined;
+    readonly jurisdiction: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NumericThreshold'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly numericThreshold: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ThresholdValue'
+     */
+    readonly thresholdValue: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -130,8 +151,8 @@ export interface RegulationArticle extends $ObjectTypeDefinition {
     strictProps: RegulationArticle.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RegulationArticle';
-    description: 'A single legal article entry from the jurisdiction-specific regulation catalog.';
-    displayName: '条文カタログ条目';
+    description: 'A catalogue entry from labour law, employment security law, or data protection law.';
+    displayName: 'Regulation Article';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,13 +160,13 @@ export interface RegulationArticle extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      verdict: $ObjectMetadata.Link<ComplianceVerdict, false>;
+      complianceVerdict: $ObjectMetadata.Link<ComplianceVerdict, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -157,6 +178,12 @@ export interface RegulationArticle extends $ObjectTypeDefinition {
        *   display name: 'ArticleCode'
        */
       articleCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +223,27 @@ export interface RegulationArticle extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JurisdictionCode'
+       *   display name: 'Jurisdiction'
        */
-      jurisdictionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      jurisdiction: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NumericThreshold'
+       *   display name: 'OntologyVerificationState'
        */
-      numericThreshold: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ThresholdValue'
+       */
+      thresholdValue: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
