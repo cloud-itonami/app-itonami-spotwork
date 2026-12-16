@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-spotwork
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.spotworkgovernedmatching.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-spotwork")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "MIGRATION.md")
+    (:md/role :doc)
+    (:md/bytes 385)
+    (:md/sha256 "fd8aefb312303daf9da2f1e2904ba111b453d619656829ece81a595496cc32f8"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 5044)
+    (:md/sha256 "5176df738bdd9f77f6b64bbc1a7475f592f4e399f02caccfd8e63d101b6b0b7e"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "compat/root/README.md")
+    (:md/role :readme)
+    (:md/bytes 5044)
+    (:md/sha256 "5176df738bdd9f77f6b64bbc1a7475f592f4e399f02caccfd8e63d101b6b0b7e"))
+
+)

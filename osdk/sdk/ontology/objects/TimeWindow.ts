@@ -17,17 +17,20 @@ import type {
 
 export namespace TimeWindow {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'durationMinutes'
+    | 'durationHours'
     | 'egressPermitted'
+    | 'endAt'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isOvernight'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'startAt'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'windowEnd'
-    | 'windowStart';
+    | 'validationDigest';
 
   export interface Links {
     readonly shiftOffering: $SingleLinkAccessor<ShiftOffering>;
@@ -37,21 +40,33 @@ export namespace TimeWindow {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DurationMinutes'
+     *   display name: 'DurationHours'
      */
-    readonly durationMinutes: $PropType['integer'] | undefined;
+    readonly durationHours: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EndAt'
+     */
+    readonly endAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -79,6 +94,24 @@ export namespace TimeWindow {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StartAt'
+     */
+    readonly startAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
@@ -88,18 +121,6 @@ export namespace TimeWindow {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WindowEnd'
-     */
-    readonly windowEnd: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WindowStart'
-     */
-    readonly windowStart: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -130,8 +151,8 @@ export interface TimeWindow extends $ObjectTypeDefinition {
     strictProps: TimeWindow.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TimeWindow';
-    description: 'A wall-clock time window used for shift boundary calculations without timezone handling.';
-    displayName: '時刻窓';
+    description: 'A wall-clock time window associated with a shift offering.';
+    displayName: 'Time Window';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,10 +160,10 @@ export interface TimeWindow extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       shiftOffering: $ObjectMetadata.Link<ShiftOffering, false>;
@@ -154,21 +175,33 @@ export interface TimeWindow extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DurationMinutes'
+       *   display name: 'DurationHours'
        */
-      durationMinutes: $PropertyDef<'integer', 'nullable', 'single'>;
+      durationHours: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EndAt'
+       */
+      endAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,6 +229,24 @@ export interface TimeWindow extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StartAt'
+       */
+      startAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -205,18 +256,6 @@ export interface TimeWindow extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WindowEnd'
-       */
-      windowEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WindowStart'
-       */
-      windowStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
     rid: 'ri.TimeWindow';
     status: 'ACTIVE';

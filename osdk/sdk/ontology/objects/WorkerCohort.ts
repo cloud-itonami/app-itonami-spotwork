@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ShiftOffering } from './ShiftOffering.js';
+import type { ComplianceVerdict } from './ComplianceVerdict.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +18,33 @@ import type {
 
 export namespace WorkerCohort {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'cohortRank'
     | 'createdAt'
     | 'egressPermitted'
-    | 'eligibilityScore'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isEligible'
-    | 'lastEvaluatedTimestamp'
+    | 'lastEvaluatedAt'
+    | 'matchScore'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly complianceVerdicts: ComplianceVerdict.ObjectSet;
     readonly shiftOffering: $SingleLinkAccessor<ShiftOffering>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,12 +63,6 @@ export namespace WorkerCohort {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EligibilityScore'
-     */
-    readonly eligibilityScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +90,27 @@ export namespace WorkerCohort {
     /**
      *   property status: active
      *
-     *   display name: 'LastEvaluatedTimestamp'
+     *   display name: 'LastEvaluatedAt'
      */
-    readonly lastEvaluatedTimestamp: $PropType['timestamp'] | undefined;
+    readonly lastEvaluatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'MatchScore'
+     */
+    readonly matchScore: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,8 +153,8 @@ export interface WorkerCohort extends $ObjectTypeDefinition {
     strictProps: WorkerCohort.StrictProps;
     requiredProps: 'entityId';
     apiName: 'WorkerCohort';
-    description: 'A ranked cohort of workers eligible for a given shift offering.';
-    displayName: 'ワーカーコホート';
+    description: 'A ranked group of workers eligible for a shift, scored deterministically.';
+    displayName: 'Worker Cohort';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,18 +162,25 @@ export interface WorkerCohort extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      complianceVerdicts: $ObjectMetadata.Link<ComplianceVerdict, true>;
       shiftOffering: $ObjectMetadata.Link<ShiftOffering, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -169,12 +199,6 @@ export interface WorkerCohort extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EligibilityScore'
-       */
-      eligibilityScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +226,27 @@ export interface WorkerCohort extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastEvaluatedTimestamp'
+       *   display name: 'LastEvaluatedAt'
        */
-      lastEvaluatedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastEvaluatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'MatchScore'
+       */
+      matchScore: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

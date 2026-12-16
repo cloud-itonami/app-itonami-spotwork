@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,75 +34,118 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-spotwork under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objShiftOffering = defineObject({
   apiName: "ShiftOffering",
-  displayName: "単発シフト求人",
-  pluralDisplayName: "単発シフト求人s",
-  description: "A single-shift gig posting that is the subject of matching and governance.",
+  displayName: "Shift Offering",
+  pluralDisplayName: "Shift Offerings",
+  description: "A single gig shift posting that workers can apply to.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     title: str(),
-    jurisdictionCode: str(),
-    startTimestamp: ts(),
-    endTimestamp: ts(),
-    hourlyRateYen: int(),
-    contentFingerprint: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    wageRate: dbl(),
+    location: str(),
+    isActive: bool(),
+    postedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -107,91 +153,25 @@ export const objShiftOffering = defineObject({
 
 export const objWorkerCohort = defineObject({
   apiName: "WorkerCohort",
-  displayName: "ワーカーコホート",
-  pluralDisplayName: "ワーカーコホートs",
-  description: "A ranked cohort of workers eligible for a given shift offering.",
+  displayName: "Worker Cohort",
+  pluralDisplayName: "Worker Cohorts",
+  description: "A ranked group of workers eligible for a shift, scored deterministically.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     cohortRank: int(),
-    eligibilityScore: dbl(),
+    matchScore: dbl(),
     isEligible: bool(),
-    lastEvaluatedTimestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objComplianceVerdict = defineObject({
-  apiName: "ComplianceVerdict",
-  displayName: "コンプライアンス判定",
-  pluralDisplayName: "コンプライアンス判定s",
-  description: "Governor verdict on a shift offering against labor law, employment security law, and personal data protection.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    verdictCode: str(),
-    regulationArticle: str(),
-    isBlocking: bool(),
-    evaluatedTimestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objProposalRecord = defineObject({
-  apiName: "ProposalRecord",
-  displayName: "提案台帳行",
-  pluralDisplayName: "提案台帳行s",
-  description: "A single ledger row representing a governed proposal for a shift-to-cohort match.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    proposalStatus: str(),
-    deterministicHash: str(),
-    issuedTimestamp: ts(),
-    isValidated: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objRegulationArticle = defineObject({
-  apiName: "RegulationArticle",
-  displayName: "条文カタログ条目",
-  pluralDisplayName: "条文カタログ条目s",
-  description: "A single legal article entry from the jurisdiction-specific regulation catalog.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    articleCode: str(),
-    jurisdictionCode: str(),
-    numericThreshold: dbl(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    lastEvaluatedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -199,121 +179,109 @@ export const objRegulationArticle = defineObject({
 
 export const objTimeWindow = defineObject({
   apiName: "TimeWindow",
-  displayName: "時刻窓",
-  pluralDisplayName: "時刻窓s",
-  description: "A wall-clock time window used for shift boundary calculations without timezone handling.",
+  displayName: "Time Window",
+  pluralDisplayName: "Time Windows",
+  description: "A wall-clock time window associated with a shift offering.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    windowStart: ts(),
-    windowEnd: ts(),
-    durationMinutes: int(),
+    startAt: ts(),
+    endAt: ts(),
+    durationHours: dbl(),
     isOvernight: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkShiftOfferingHasCohort = defineLink({
-  apiName: "shiftOfferingHasCohort",
-  one: {
-    object: objShiftOffering,
-    metadata: {
-      apiName: "cohortMembers",
-      displayName: "cohortMembers",
-      pluralDisplayName: "cohortMembers",
-      visibility: "NORMAL",
-    },
+export const objRegulationArticle = defineObject({
+  apiName: "RegulationArticle",
+  displayName: "Regulation Article",
+  pluralDisplayName: "Regulation Articles",
+  description: "A catalogue entry from labour law, employment security law, or data protection law.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    articleCode: str(),
+    jurisdiction: str(),
+    thresholdValue: dbl(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
-  toMany: {
-    object: objWorkerCohort,
-    metadata: {
-      apiName: "shiftOffering",
-      displayName: "shiftOffering",
-      pluralDisplayName: "shiftOffering",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
 });
 
-export const linkShiftOfferingHasVerdict = defineLink({
-  apiName: "shiftOfferingHasVerdict",
-  one: {
-    object: objShiftOffering,
-    metadata: {
-      apiName: "verdicts",
-      displayName: "verdicts",
-      pluralDisplayName: "verdicts",
-      visibility: "NORMAL",
-    },
+export const objComplianceVerdict = defineObject({
+  apiName: "ComplianceVerdict",
+  displayName: "Compliance Verdict",
+  pluralDisplayName: "Compliance Verdicts",
+  description: "An independent governor verdict of pass, hold, or block for a matching proposal.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    verdictCode: str(),
+    reasonCode: str(),
+    isEgressPermitted: bool(),
+    issuedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
-  toMany: {
-    object: objComplianceVerdict,
-    metadata: {
-      apiName: "shiftOffering",
-      displayName: "shiftOffering",
-      pluralDisplayName: "shiftOffering",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
 });
 
-export const linkComplianceVerdictReferencesArticle = defineLink({
-  apiName: "complianceVerdictReferencesArticle",
-  one: {
-    object: objComplianceVerdict,
-    metadata: {
-      apiName: "referencedArticles",
-      displayName: "referencedArticles",
-      pluralDisplayName: "referencedArticles",
-      visibility: "NORMAL",
-    },
+export const objProposalRecord = defineObject({
+  apiName: "ProposalRecord",
+  displayName: "Proposal Record",
+  pluralDisplayName: "Proposal Records",
+  description: "A single governed proposal row in the ledger, binding a shift to a cohort with a verdict.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    isFinalized: bool(),
+    statusLabel: str(),
+    domainRef: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
-  toMany: {
-    object: objRegulationArticle,
-    metadata: {
-      apiName: "verdict",
-      displayName: "verdict",
-      pluralDisplayName: "verdict",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
 });
 
-export const linkShiftOfferingYieldsProposal = defineLink({
-  apiName: "shiftOfferingYieldsProposal",
-  one: {
-    object: objShiftOffering,
-    metadata: {
-      apiName: "proposals",
-      displayName: "proposals",
-      pluralDisplayName: "proposals",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objProposalRecord,
-    metadata: {
-      apiName: "shiftOffering",
-      displayName: "shiftOffering",
-      pluralDisplayName: "shiftOffering",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkShiftOfferingHasTimeWindow = defineLink({
-  apiName: "shiftOfferingHasTimeWindow",
+export const linkShiftHasTimeWindow = defineLink({
+  apiName: "shiftHasTimeWindow",
   one: {
     object: objShiftOffering,
     metadata: {
@@ -335,74 +303,155 @@ export const linkShiftOfferingHasTimeWindow = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkShiftMatchedToCohort = defineLink({
+  apiName: "shiftMatchedToCohort",
+  one: {
+    object: objShiftOffering,
+    metadata: {
+      apiName: "matchedCohorts",
+      displayName: "matchedCohorts",
+      pluralDisplayName: "matchedCohorts",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objWorkerCohort,
+    metadata: {
+      apiName: "shiftOffering",
+      displayName: "shiftOffering",
+      pluralDisplayName: "shiftOffering",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkCohortEvaluatedByVerdict = defineLink({
+  apiName: "cohortEvaluatedByVerdict",
+  one: {
+    object: objWorkerCohort,
+    metadata: {
+      apiName: "complianceVerdicts",
+      displayName: "complianceVerdicts",
+      pluralDisplayName: "complianceVerdicts",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objComplianceVerdict,
+    metadata: {
+      apiName: "workerCohort",
+      displayName: "workerCohort",
+      pluralDisplayName: "workerCohort",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkVerdictReferencesArticle = defineLink({
+  apiName: "verdictReferencesArticle",
+  one: {
+    object: objComplianceVerdict,
+    metadata: {
+      apiName: "regulationArticles",
+      displayName: "regulationArticles",
+      pluralDisplayName: "regulationArticles",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objRegulationArticle,
+    metadata: {
+      apiName: "complianceVerdict",
+      displayName: "complianceVerdict",
+      pluralDisplayName: "complianceVerdict",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkProposalBoundToVerdict = defineLink({
+  apiName: "proposalBoundToVerdict",
+  one: {
+    object: objProposalRecord,
+    metadata: {
+      apiName: "complianceVerdicts",
+      displayName: "complianceVerdicts",
+      pluralDisplayName: "complianceVerdicts",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objComplianceVerdict,
+    metadata: {
+      apiName: "proposalRecord",
+      displayName: "proposalRecord",
+      pluralDisplayName: "proposalRecord",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "spotworkGovernedMatchingToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "spotworkGovernedMatchingGovernedRecords",
+      displayName: "spotworkGovernedMatchingGovernedRecords",
+      pluralDisplayName: "spotworkGovernedMatchingGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objShiftOffering,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "spotworkGovernedMatchingToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "spotworkGovernedMatchingDomainItems",
+      displayName: "spotworkGovernedMatchingDomainItems",
+      pluralDisplayName: "spotworkGovernedMatchingDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objShiftOffering,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionIssueGovernedProposal = defineCreateObjectAction({
   objectType: objProposalRecord,
   apiName: "issue-governed-proposal",
-  displayName: "提案発行",
-  description: "Generate a deterministic proposal record for a shift offering after governor verdict is pass.",
+  displayName: "Issue Governed Proposal",
+  description: "Creates a new proposal record binding a shift offering to a ranked worker cohort, gated by a compliance verdict.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    proposalStatus: reqStr(),
-    deterministicHash: reqStr(),
-    issuedTimestamp: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionEvaluateCohortEligibility = defineCreateObjectAction({
-  objectType: objWorkerCohort,
-  apiName: "evaluate-cohort-eligibility",
-  displayName: "コホート適格性評価",
-  description: "Run deterministic scoring on a worker cohort against a shift offering.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    cohortRank: reqInt(),
-    eligibilityScore: reqDbl(),
-    isEligible: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionApplyComplianceVerdict = defineCreateObjectAction({
-  objectType: objComplianceVerdict,
-  apiName: "apply-compliance-verdict",
-  displayName: "コンプライアンス判定適用",
-  description: "Apply a governor verdict (pass/hold/block) to a shift offering based on regulation articles.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    verdictCode: reqStr(),
-    regulationArticle: reqStr(),
-    isBlocking: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionComputeContentFingerprint = defineCreateObjectAction({
-  objectType: objShiftOffering,
-  apiName: "compute-content-fingerprint",
-  displayName: "内容指紋算出",
-  description: "Compute or refresh the content fingerprint for re-review necessity detection.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    title: reqStr(),
-    jurisdictionCode: reqStr(),
-    startTimestamp: reqTs(),
+    isFinalized: reqBool(),
+    statusLabel: reqStr(),
+    domainRef: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -414,14 +463,71 @@ export const actionComputeContentFingerprint = defineCreateObjectAction({
 export const actionValidateProposalRecord = defineCreateObjectAction({
   objectType: objProposalRecord,
   apiName: "validate-proposal-record",
-  displayName: "提案台帳検証",
-  description: "Structurally validate a proposal record row and return result without throwing.",
+  displayName: "Validate Proposal Record",
+  description: "Runs validation checks on an existing proposal record and computes the validation digest.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    proposalStatus: reqStr(),
-    deterministicHash: reqStr(),
-    issuedTimestamp: reqTs(),
+    isFinalized: reqBool(),
+    statusLabel: reqStr(),
+    domainRef: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionApplyComplianceVerdict = defineCreateObjectAction({
+  objectType: objComplianceVerdict,
+  apiName: "apply-compliance-verdict",
+  displayName: "Apply Compliance Verdict",
+  description: "Applies a pass, hold, or block verdict to a worker cohort based on regulation article evaluation.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    verdictCode: reqStr(),
+    reasonCode: reqStr(),
+    isEgressPermitted: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionEvaluateCohortEligibility = defineCreateObjectAction({
+  objectType: objWorkerCohort,
+  apiName: "evaluate-cohort-eligibility",
+  displayName: "Evaluate Cohort Eligibility",
+  description: "Recomputes the deterministic match score and eligibility flag for a worker cohort against a shift offering.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    cohortRank: reqInt(),
+    matchScore: reqDbl(),
+    isEligible: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionComputeContentFingerprint = defineCreateObjectAction({
+  objectType: objShiftOffering,
+  apiName: "compute-content-fingerprint",
+  displayName: "Compute Content Fingerprint",
+  description: "Generates a SHA-256 fingerprint of the shift offering content for change detection and audit.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    title: reqStr(),
+    wageRate: reqDbl(),
+    location: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
